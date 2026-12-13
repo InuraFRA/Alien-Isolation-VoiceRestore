@@ -1,11 +1,12 @@
 # AlienIsolationVoiceRestore
 
-**The Alien can hear your voice again.**  
-**L'Alien peut de nouveau entendre votre voix.**
+**The Alien can hear your voice again. Now, humans and androids can too.**
+
+**L'Alien peut de nouveau entendre votre voix. Désormais, les humains et les androïdes aussi.**
 
 A free, unofficial microphone-reactivity mod for *Alien: Isolation* on Windows, created by **InuraFRA (Inura)**.
 
-[**Download v1.0.0 (Steam / Epic)**](https://github.com/InuraFRA/Alien-Isolation-VoiceRestore/releases/tag/v1.0.0) · [Direct ZIP download](https://github.com/InuraFRA/Alien-Isolation-VoiceRestore/releases/download/v1.0.0/AlienIsolationVoiceRestore_v1.0.0.zip)
+[**Download / Télécharger v1.1.0**](https://github.com/InuraFRA/Alien-Isolation-VoiceRestore/releases)
 
 ---
 
@@ -13,50 +14,86 @@ A free, unofficial microphone-reactivity mod for *Alien: Isolation* on Windows, 
 
 ### What does it do?
 
-AlienIsolationVoiceRestore detects microphone activity and sends sound-perception events through the game's existing `NPC_FakeSense` system. **Speaking can attract the Alien's attention** when it is present in gameplay.
+AlienIsolationVoiceRestore detects microphone activity and sends sound-perception events through the game's existing `NPC_FakeSense` system.
 
-- Automatic startup with the included ASI loader — **no manual injector**.
-- Gameplay-tested on the **specific Steam and Epic Games builds** listed below.
-- Uses the **default Windows microphone**; no Kinect or speech recognition needed.
-- No microphone audio recordings, playback, loopback or network transmission.
+Speaking can attract the Alien's attention during gameplay. With v1.1.0, nearby humans and androids can also react to your voice when the corresponding options are enabled.
+
+### What's new in v1.1.0?
+
+- **Native Voice Restore menu:** accessible from Pause and the title screen Options.
+- **Microphone selection:** choose your microphone directly in-game.
+- **Detection sensitivity:** adjustable from 0.50 to 2.00.
+- **Voice transmission indicator:** an optional "VOICE TRANSMITTED" HUD icon.
+- **Human and android reactions:** optional, disabled by default.
+- **Microphone notifications:** disconnected, unavailable, calibrating, reconnected and ready.
+- Improved microphone identification and reconnection handling.
+- Safer installation and removal of the in-game settings page.
+
+No Kinect or manual DLL injector is required.
 
 ### Installation
 
-1. Download **`AlienIsolationVoiceRestore_v1.0.0.zip`** from [Releases](https://github.com/InuraFRA/Alien-Isolation-VoiceRestore/releases/tag/v1.0.0). **Do not download GitHub's automatically generated “Source code” archives** — they do not contain the mod.
-2. Close the game and open its installation directory containing **`AI.exe`**.
-3. **If `d3d11.dll` already exists, do not overwrite it.** Other mods, ReShade or loaders may use this file; coexistence is untested.
-4. Copy these **three files** from the ZIP next to `AI.exe`:
-   - `AlienIsolationVoiceRestore.asi`
-   - `AlienIsolationVoiceRestore.ini`
-   - `d3d11.dll`
-5. Launch via Steam or Epic. Remain quiet for approximately **three seconds when microphone capture begins** to allow calibration. Then speak near the Alien during gameplay.
+1. Download **`AlienIsolationVoiceRestore_v1.1.0.zip`** from GitHub Releases. Do not download the automatically generated source-code archives.
+2. Close the game and follow the backup instructions in `README_EN.md`.
+3. Locate the game directory containing `AI.exe`.
+4. Check for existing mods and loaders. **Never overwrite another mod's `d3d11.dll`.**
+5. Copy the nine installation files listed in the included README.
+6. Run `VoiceRestore-Menu-Install.cmd` if you wish to install the optional in-game settings page. Use the supplied launchers and Windows PowerShell 5.1.
+7. Launch the game normally through Steam or Epic.
 
-Remove identified older AIVR files first, avoiding duplicate AIVR `.asi` copies. The ZIP includes **`README_EN.md`** with complete installation, troubleshooting and uninstall guidance.
+If upgrading from v1.0.0, follow the dedicated upgrade instructions before copying any files.
+
+The included `README_EN.md` contains complete installation, recovery, troubleshooting and uninstall instructions.
 
 ### Compatibility and limitations
 
-Gameplay was verified with the shortened ASI filename on **Steam and Epic Games on October 28, 2026**, for these exact `AI.exe` builds:
+Gameplay validation was performed on specific Windows Steam and Epic Games builds.
 
-| Edition | Tested `AI.exe` SHA256 |
-| --- | --- |
-| Steam | `02f4c4a0392452d5ed7cfbf978e29d3235d8de48c8f4b4f734b930943ed3670b` |
-| Epic Games | `aeca9fbf00cabda8dbb78bddf39e4d40095a97d6ec9d4ee1b482f87e84597a81` |
+| Feature | Steam | Epic |
+|---|---|---|
+| Alien voice detection | Validated | Validated |
+| Voice Restore menu | Validated | Validated |
+| Microphone settings | Validated | Validated |
+| Transmission indicator | Validated | Validated |
+| Human and android reactions | Validated | Validated (author confirmation) |
 
-Other builds, mod loaders, combinations of mods and some scene-transition scenarios are **not validated**. v1.0.0 has no microphone selector, in-game sensitivity controls or speech recognition.
+Gameplay features listed above were tested before the final improvements to the menu patcher. The author confirms human and android reactions on both editions; detailed Epic reaction metrics were not recorded in the supplied test reports. The gameplay binaries remain unchanged. The final transactional menu patcher has been validated on isolated copies. See `VALIDATION.md` for the precise validation scope.
 
-Microphone input is processed locally. No raw microphone recordings are saved or transmitted. Diagnostic logs may include numeric audio levels and game-state information; review them before sharing.
+Other executable builds, Linux, alternative ASI loaders and combinations with other mods remain unvalidated.
 
-### Integrity, credits and permissions
+### Privacy
 
-Official v1.0.0 download SHA256:
+Microphone processing is entirely local.
 
-`2e2e67991f540996cb1a9495499e9cc646c21e503ca0d90906ea39c5594e166c`
+- No speech recognition.
+- No audio recording.
+- No microphone audio transmitted over the network.
+- No generative AI model running within the mod.
 
-The ZIP contains `SHA256SUMS.txt`, `LICENSE_AIVR.txt`, `LOADER_NOTICE.txt`, `ULTIMATE_ASI_LOADER_LICENSE.txt` and `CREDITS_AND_AI.md`.
+Review diagnostic logs and configuration files before sharing them, as they may contain microphone names.
 
-**AIVR is free but not open source.** Redistribution permissions for original AIVR components are described in `LICENSE_AIVR.txt`. The included **Ultimate ASI Loader by ThirteenAG** is separately licensed under **MIT**.
+### Integrity and license
 
-Created and gameplay-tested by **Inura**, with substantial development assistance from **OpenAI Codex and ChatGPT**. This is an unofficial fan mod, not endorsed by SEGA, Creative Assembly or the *Alien* rights holders.
+Official v1.1.0 ZIP SHA-256:
+
+`33117ded87ccdb9dd738d4c889379a5c462881403254de933e8d29a6b8405293`
+
+The archive includes `SHA256SUMS.txt`, installation documentation, validation details and licensing terms.
+
+**AIVR is free but not open source.** Distribution and use remain governed by the original `LICENSE_AIVR.txt`.
+
+Ultimate ASI Loader is separately licensed under MIT.
+
+### Credits
+
+- **InuraFRA:** Mod creator, original concept, development direction, reverse engineering, code contribution, testing and in-game validation.
+- **OpenAI Codex, ChatGPT & Anthropic Claude:** Substantial development assistance, including software design, code generation, debugging, technical research, testing and documentation.
+- **ThirteenAG and Ultimate ASI Loader contributors:** Bundled x86 ASI loader, licensed under MIT.
+- **OpenCAGE (Matt Filer) and Ghidra:** Investigation and development tools.
+
+No generative AI model runs within the mod.
+
+This is an unofficial fan mod, not endorsed by SEGA, Creative Assembly or the *Alien* rights holders.
 
 ### Special Thanks
 
@@ -68,21 +105,86 @@ Created and gameplay-tested by **Inura**, with substantial development assistanc
 
 ### Présentation
 
-**AlienIsolationVoiceRestore** permet à l'Alien de réagir à l'activité sonore captée par votre microphone grâce au système de perception existant du jeu. Il ne reconnaît pas les mots : **parler peut attirer l'attention de l'Alien**.
+AlienIsolationVoiceRestore permet à l'Alien de réagir à l'activité sonore captée par votre microphone grâce au système de perception existant du jeu.
 
-Le mod démarre automatiquement avec le jeu grâce au chargeur ASI fourni, sans injecteur manuel ni Kinect. Il utilise le **microphone Windows par défaut** et n'enregistre ni ne transmet ta voix.
+Depuis la v1.1.0, les humains et les androïdes à proximité peuvent également réagir à votre voix lorsque les options correspondantes sont activées.
 
-### Installation rapide
+### Nouveautés de la v1.1.0
 
-1. Téléchargez le ZIP joint à [**la release v1.0.0**](https://github.com/InuraFRA/Alien-Isolation-VoiceRestore/releases/tag/v1.0.0), et non les archives « Source code » générées automatiquement par GitHub.
-2. Fermez le jeu et trouvez le dossier contenant `AI.exe`.
-3. **Si `d3d11.dll` existe déjà, ne l'écrasez pas.** Il peut appartenir à un autre mod.
-4. Copiez à côté de `AI.exe` les fichiers `AlienIsolationVoiceRestore.asi`, `AlienIsolationVoiceRestore.ini` et `d3d11.dll`.
-5. Lancez le jeu normalement. Restez silencieux environ **trois secondes au début de la capture** pour permettre la calibration, puis parlez à proximité de l'Alien.
+- **Menu Voice Restore natif**, accessible depuis Pause et Options.
+- **Sélection du microphone** directement en jeu.
+- **Sensibilité de détection** réglable de 0,50 à 2,00.
+- **Indicateur de transmission vocale** facultatif.
+- **Réactions des humains et des androïdes**, désactivées par défaut.
+- **Notifications du microphone** : déconnexion, indisponibilité, calibration, reconnexion et disponibilité.
+- Amélioration de la gestion et de la reconnexion du microphone.
+- Sécurisation de l'installation et du retrait de la page Voice Restore.
 
-**Compatibilité confirmée en jeu sur les versions précises Steam et Epic testées le 28 octobre 2026.** Les autres versions et associations avec d'autres mods ne sont pas garanties.
+Aucun Kinect ni injecteur DLL manuel n'est nécessaire.
 
-Pour les instructions complètes, les limites et la désinstallation, consultez **`README_FR.md` dans l'archive**. Le code source AIVR reste privé ; ses droits de redistribution figurent dans `LICENSE_AIVR.txt`. Le chargeur tiers conserve sa licence MIT.
+### Installation
+
+1. Téléchargez **`AlienIsolationVoiceRestore_v1.1.0.zip`** depuis les Releases GitHub, et non les archives de code source générées automatiquement.
+2. Fermez le jeu et effectuez les sauvegardes décrites dans `README_FR.md`.
+3. Localisez le dossier contenant `AI.exe`.
+4. Vérifiez les éventuels mods et chargeurs existants. **N'écrasez jamais le fichier `d3d11.dll` d'un autre mod.**
+5. Copiez les neuf fichiers d'installation indiqués dans le README fourni.
+6. Exécutez `VoiceRestore-Menu-Install.cmd` si vous souhaitez installer la page de réglages facultative. Utilisez les lanceurs fournis et Windows PowerShell 5.1.
+7. Lancez normalement le jeu via Steam ou Epic.
+
+Pour une mise à jour depuis la v1.0.0, suivez les instructions dédiées avant de copier les fichiers.
+
+Consultez `README_FR.md` pour les instructions complètes d'installation, de récupération, de dépannage et de désinstallation.
+
+### Compatibilité et limites
+
+Les fonctionnalités principales ont été validées en jeu sur les versions Windows Steam et Epic testées.
+
+| Fonctionnalité | Steam | Epic |
+|---|---|---|
+| Détection vocale de l'Alien | Validé | Validé |
+| Menu Voice Restore | Validé | Validé |
+| Réglages du microphone | Validé | Validé |
+| Indicateur de transmission | Validé | Validé |
+| Réactions des humains et des androïdes | Validé | Validé (confirmation de l'auteur) |
+
+Les fonctionnalités ci-dessus ont été testées avant les dernières améliorations du patcheur de menus. L'auteur confirme les réactions des humains et des androïdes sur les deux éditions ; les rapports fournis ne contiennent pas de mesures détaillées équivalentes sur Epic. Les binaires du mod restent inchangés. Le patcheur transactionnel définitif a été validé sur des copies isolées. Les détails et limites figurent dans `VALIDATION.md`.
+
+Les autres versions de l'exécutable, Linux, les chargeurs ASI alternatifs et la coexistence avec d'autres mods restent non validés.
+
+### Confidentialité
+
+Le traitement du microphone est entièrement local.
+
+- Aucune reconnaissance vocale.
+- Aucun enregistrement audio.
+- Aucune transmission audio sur le réseau.
+- Aucun modèle d'intelligence artificielle générative exécuté dans le mod.
+
+Vérifiez les journaux et fichiers de configuration avant de les partager.
+
+### Intégrité et licence
+
+SHA-256 officiel de l'archive v1.1.0 :
+
+`33117ded87ccdb9dd738d4c889379a5c462881403254de933e8d29a6b8405293`
+
+L'archive contient `SHA256SUMS.txt`, les instructions d'installation, les détails de validation et les conditions de licence.
+
+**Voice Restore reste gratuit, mais n'est pas open source.** La licence originale `LICENSE_AIVR.txt` reste inchangée.
+
+Ultimate ASI Loader conserve sa propre licence MIT.
+
+### Crédits
+
+- **InuraFRA :** Créateur du mod, conception originale, direction du développement, rétro-ingénierie, contribution au code, tests et validation en jeu.
+- **OpenAI Codex, ChatGPT et Anthropic Claude :** Assistance substantielle au développement, notamment à la conception logicielle, à la génération de code, au débogage, aux recherches techniques, aux tests et à la documentation.
+- **ThirteenAG et les contributeurs d'Ultimate ASI Loader :** Chargeur ASI x86 fourni sous licence MIT.
+- **OpenCAGE (Matt Filer) et Ghidra :** Outils de recherche et de développement.
+
+Aucun modèle d'intelligence artificielle générative ne s'exécute dans le mod.
+
+Ce mod est non officiel et n'est pas approuvé par SEGA, Creative Assembly ou les ayants droit d'Alien.
 
 ### Remerciements
 
