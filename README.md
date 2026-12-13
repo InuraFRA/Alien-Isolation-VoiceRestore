@@ -23,7 +23,7 @@ Speaking can attract the Alien's attention during gameplay. With v1.1.0, nearby 
 - **Native Voice Restore menu:** accessible from Pause and the title screen Options.
 - **Microphone selection:** choose your microphone directly in-game.
 - **Detection sensitivity:** adjustable from 0.50 to 2.00.
-- **Voice transmission indicator:** an optional "VOICE TRANSMITTED" HUD icon.
+- **Voice transmission indicator:** an optional "VOICE TRANSMITTED" HUD icon, enabled by default and configurable via the INI file.
 - **Human and android reactions:** optional, disabled by default.
 - **Microphone notifications:** disconnected, unavailable, calibrating, reconnected and ready.
 - Improved microphone identification and reconnection handling.
@@ -55,9 +55,9 @@ Gameplay validation was performed on specific Windows Steam and Epic Games build
 | Voice Restore menu | Validated | Validated |
 | Microphone settings | Validated | Validated |
 | Transmission indicator | Validated | Validated |
-| Human and android reactions | Validated | Validated (author confirmation) |
+| Human and android reactions | Validated | Validated |
 
-Gameplay features listed above were tested before the final improvements to the menu patcher. The author confirms human and android reactions on both editions; detailed Epic reaction metrics were not recorded in the supplied test reports. The gameplay binaries remain unchanged. The final transactional menu patcher has been validated on isolated copies. See `VALIDATION.md` for the precise validation scope.
+Gameplay features listed above were tested before the final improvements to the menu patcher. The author confirms human and android reactions on both editions; detailed Epic reaction metrics were not recorded in the supplied test reports. The gameplay binaries remain unchanged. The final transactional menu patcher has been validated on isolated copies and real Steam and Epic Games installations, including menu removal, restoration, backup preservation and reinstallation.
 
 Other executable builds, Linux, alternative ASI loaders and combinations with other mods remain unvalidated.
 
@@ -114,7 +114,7 @@ Depuis la v1.1.0, les humains et les androïdes à proximité peuvent également
 - **Menu Voice Restore natif**, accessible depuis Pause et Options.
 - **Sélection du microphone** directement en jeu.
 - **Sensibilité de détection** réglable de 0,50 à 2,00.
-- **Indicateur de transmission vocale** facultatif.
+- **Indicateur de transmission vocale** activé par défaut et désactivable depuis le fichier INI.
 - **Réactions des humains et des androïdes**, désactivées par défaut.
 - **Notifications du microphone** : déconnexion, indisponibilité, calibration, reconnexion et disponibilité.
 - Amélioration de la gestion et de la reconnexion du microphone.
@@ -146,9 +146,9 @@ Les fonctionnalités principales ont été validées en jeu sur les versions Win
 | Menu Voice Restore | Validé | Validé |
 | Réglages du microphone | Validé | Validé |
 | Indicateur de transmission | Validé | Validé |
-| Réactions des humains et des androïdes | Validé | Validé (confirmation de l'auteur) |
+| Réactions des humains et des androïdes | Validé | Validé |
 
-Les fonctionnalités ci-dessus ont été testées avant les dernières améliorations du patcheur de menus. L'auteur confirme les réactions des humains et des androïdes sur les deux éditions ; les rapports fournis ne contiennent pas de mesures détaillées équivalentes sur Epic. Les binaires du mod restent inchangés. Le patcheur transactionnel définitif a été validé sur des copies isolées. Les détails et limites figurent dans `VALIDATION.md`.
+Les fonctionnalités ci-dessus ont été testées avant les dernières améliorations du patcheur de menus. L'auteur confirme les réactions des humains et des androïdes sur les deux éditions ; les rapports fournis ne contiennent pas de mesures détaillées équivalentes sur Epic. Les binaires du mod restent inchangés. Le patcheur transactionnel définitif a été validé sur des copies isolées ainsi que sur les installations réelles Steam et Epic Games, notamment pour le retrait, la restauration, la conservation des sauvegardes et la réinstallation du menu.
 
 Les autres versions de l'exécutable, Linux, les chargeurs ASI alternatifs et la coexistence avec d'autres mods restent non validés.
 
